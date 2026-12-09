@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Customers | TelecomX{% endblock %}{% block content %}
+<div class="page-title"><div><div class="eyebrow">CUSTOMER DIRECTORY</div><h1>Customers</h1><p class="muted">Registered customer accounts and subscription counts.</p></div></div>
+<div class="table-wrap"><table><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Subscriptions</th></tr>{% for c in customers %}<tr><td>{{ c.name }}</td><td>{{ c.email }}</td><td>{{ c.phone }}</td><td>{{ c.created_at }}</td><td>{{ c.sub_count }}</td></tr>{% else %}<tr><td colspan="5">No customers yet.</td></tr>{% endfor %}</table></div>{% endblock %}

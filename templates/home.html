@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}TelecomX | Smart Telecom{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><div class="eyebrow">SMART TELECOM MANAGEMENT</div><h1>Your connection.<br><span>Under control.</span></h1>
+  <p>Manage subscriptions, monitor data usage, understand your bills and keep every transaction in one place.</p>
+  <div class="actions"><a class="btn primary" href="{{ url_for('register') }}">Create account</a><a class="btn ghost" href="{{ url_for('login') }}">Sign in</a></div></div>
+  <div class="hero-card"><div class="signal">◉ ◉ ◉ ◉</div><p class="muted">TELECOMX NETWORK</p><h2>One platform.<br>Complete control.</h2><div class="hero-stat"><span>Plans</span><b>Flexible</b></div><div class="hero-stat"><span>Billing</span><b>Automated</b></div><div class="hero-stat"><span>Usage</span><b>Tracked</b></div></div>
+</section>
+<section class="section-head"><div><div class="eyebrow">CHOOSE YOUR CONNECTION</div><h2>Plans built around you</h2></div><a href="{{ url_for('register') }}">Join TelecomX →</a></section>
+<div class="plan-grid">{% for p in plans %}<article class="plan-card"><h3>{{ p.name }}</h3><div class="price">₹{{ "%.0f"|format(p.price) }}<small>/ plan</small></div><p>{{ p.description }}</p><ul><li>{{ p.data_gb }} GB data</li><li>{{ p.voice_minutes }} voice minutes</li><li>{{ p.validity_days }} days validity</li></ul><a class="btn outline full" href="{{ url_for('register') }}">Select plan</a></article>{% endfor %}</div>
+{% endblock %}
